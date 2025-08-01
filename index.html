@@ -205,6 +205,74 @@
             opacity: 0.9;
         }
 
+        /* Team Grid & Cards */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(100, 255, 218, 0.2);
+        }
+
+        .team-photo {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem auto;
+            border-radius: 50%;
+            background: rgba(100, 255, 218, 0.05);
+            border: 2px solid rgba(100, 255, 218, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .team-photo-placeholder {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #64ffda;
+        }
+
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-photo {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            background: #64ffda;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(100, 255, 218, 0.3);
+            transition: background 0.3s ease;
+        }
+
+        .upload-photo:hover {
+            background: #00bcd4;
+        }
+
         /* Activities Grid */
         .activities-grid {
             display: grid;
@@ -423,8 +491,9 @@
         <div class="container">
             <h2 class="section-title">Our Team</h2>
             
-            <h3 class="section-subtitle">Faculty Coordinators</h3>
+            <h3 class="section-subtitle" style="text-align:center; color:#64ffda; margin-bottom:1rem;">Faculty Coordinators</h3>
             <div class="team-grid">
+                <!-- Dr. Namita Saxena -->
                 <div class="team-card">
                     <div class="team-photo">
                         <div class="team-photo-placeholder">NS</div>
@@ -435,6 +504,7 @@
                     <p class="department">Department of Science</p>
                     <p class="description">Experienced faculty member dedicated to promoting scientific research and innovation among students. Specializes in fostering academic excellence and environmental consciousness.</p>
                 </div>
+                <!-- Dr. Rakesh Sohal -->
                 <div class="team-card">
                     <div class="team-photo">
                         <div class="team-photo-placeholder">RS</div>
@@ -445,6 +515,7 @@
                     <p class="department">Department of Science</p>
                     <p class="description">Distinguished researcher with expertise in scientific methodology and student mentorship. Passionate about creating engaging learning experiences and scientific awareness.</p>
                 </div>
+                <!-- Dr. Punam Bajpai -->
                 <div class="team-card">
                     <div class="team-photo">
                         <div class="team-photo-placeholder">PB</div>
@@ -455,6 +526,7 @@
                     <p class="department">Department of Science</p>
                     <p class="description">Committed to advancing scientific education and environmental sustainability. Leads initiatives in research development and community outreach programs.</p>
                 </div>
+                <!-- Prof. Trapti Sharma -->
                 <div class="team-card">
                     <div class="team-photo">
                         <div class="team-photo-placeholder">TS</div>
@@ -467,8 +539,9 @@
                 </div>
             </div>
 
-            <h3 class="section-subtitle">Student Coordinators</h3>
+            <h3 class="section-subtitle" style="text-align:center; color:#64ffda; margin:3rem 0 1rem;">Student Coordinators</h3>
             <div class="team-grid">
+                <!-- Student Coordinator 1 -->
                 <div class="team-card">
                     <div class="team-photo">
                         <div class="team-photo-placeholder">SC</div>
@@ -479,6 +552,7 @@
                     <p class="department">Final Year Student</p>
                     <p class="description">Student leader responsible for coordinating club activities, managing events, and fostering student participation in scientific initiatives.</p>
                 </div>
+                <!-- Student Coordinator 2 -->
                 <div class="team-card">
                     <div class="team-photo">
                         <div class="team-photo-placeholder">SC</div>
@@ -489,6 +563,7 @@
                     <p class="department">Third Year Student</p>
                     <p class="description">Assists in organizing workshops, competitions, and environmental awareness programs. Bridges communication between faculty and students.</p>
                 </div>
+                <!-- Student Coordinator 3 -->
                 <div class="team-card">
                     <div class="team-photo">
                         <div class="team-photo-placeholder">SC</div>
@@ -499,6 +574,7 @@
                     <p class="department">Second Year Student</p>
                     <p class="description">Manages club documentation, meeting coordination, and maintains records of all scientific activities and achievements.</p>
                 </div>
+                <!-- Student Coordinator 4 -->
                 <div class="team-card">
                     <div class="team-photo">
                         <div class="team-photo-placeholder">SC</div>
@@ -701,26 +777,20 @@
                         const photoContainer = button.parentNode;
                         const placeholder = photoContainer.querySelector('.team-photo-placeholder');
                         
-                        // Create img element
+                        // Hide placeholder
+                        if (placeholder) placeholder.style.display = 'none';
+                        
+                        // Remove existing image
+                        const existingImg = photoContainer.querySelector('img');
+                        if (existingImg) existingImg.remove();
+                        
+                        // Create and insert new image
                         const img = document.createElement('img');
                         img.src = event.target.result;
                         img.alt = 'Team member photo';
-                        
-                        // Replace placeholder with image
-                        if (placeholder) {
-                            placeholder.style.display = 'none';
-                        }
-                        
-                        // Remove existing image if any
-                        const existingImg = photoContainer.querySelector('img');
-                        if (existingImg) {
-                            existingImg.remove();
-                        }
-                        
-                        // Add new image
                         photoContainer.appendChild(img);
                         
-                        // Update button text
+                        // Change button icon/title
                         button.innerHTML = '✏️';
                         button.title = 'Change Photo';
                     };
@@ -730,16 +800,15 @@
             input.click();
         }
 
-        // Initialize particles when page loads
+        // Initialize particles on load
         window.addEventListener('load', createParticles);
 
-        // Add hover effect to timeline items
+        // Hover effect for timeline items
         document.querySelectorAll('.timeline-content').forEach(item => {
             item.addEventListener('mouseenter', function() {
                 this.style.transform = 'scale(1.05)';
                 this.style.boxShadow = '0 20px 40px rgba(100, 255, 218, 0.2)';
             });
-            
             item.addEventListener('mouseleave', function() {
                 this.style.transform = 'scale(1)';
                 this.style.boxShadow = 'none';
